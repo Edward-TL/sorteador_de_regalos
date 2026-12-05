@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163c32">
+  <meta name="description" content="Asigna un regalo al azar a cada persona y abre las cajas para descubrir los premios.">
+  <title>Sorteador de regalos</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"><span class="gift-icon"></span></span> Sorteador de regalos</div>
+      <span class="save-note">El sorteo se guarda en este navegador</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <h1 id="title">Sorteador de <em>regalos</em></h1>
+        <p>Agrega a las personas y sus regalos. Después, abre las cajas para descubrir qué le tocó a cada quien.</p>
+      </div>
+    </section>
+
+    <section id="setup" aria-label="Preparar el sorteo">
+      <div class="panels">
+        <section class="panel" aria-labelledby="people-heading">
+          <header class="panel-heading">
+            <span class="panel-icon people-tone" aria-hidden="true"><span class="people-icon"></span></span>
+            <h2 id="people-heading">Personas</h2>
+            <output id="people-count" class="count people-tone" aria-label="Total de personas">0</output>
+          </header>
+          <form id="people-form" class="entry-form">
+            <label for="person-name">Nombre de la persona</label>
+            <div class="entry-controls">
+              <input id="person-name" type="text" placeholder="Ej. Ana" required autocomplete="off">
+              <button class="add-button" type="submit"><span aria-hidden="true">+</span> Agregar</button>
+            </div>
+          </form>
+          <p id="people-empty" class="empty-message">Las personas que agregues aparecerán aquí.</p>
+          <ul id="people-list" class="entry-list" aria-label="Personas agregadas"></ul>
+        </section>
+
+        <section class="panel" aria-labelledby="gifts-heading">
+          <header class="panel-heading">
+            <span class="panel-icon gifts-tone" aria-hidden="true"><span class="gift-icon"></span></span>
+            <h2 id="gifts-heading">Regalos</h2>
+            <output id="gift-count" class="count gifts-tone" aria-label="Total de regalos">0</output>
+          </header>
+          <form id="gift-form" class="entry-form">
+            <div class="entry-controls gift-controls">
+              <div class="entry-field">
+                <label for="gift-name">Nombre del regalo</label>
+                <input id="gift-name" type="text" placeholder="Ej. Taza" required autocomplete="off">
+              </div>
+              <div class="entry-field">
+                <label for="gift-quantity">Cantidad</label>
+                <input id="gift-quantity" type="number" min="1" step="1" value="1" required>
+              </div>
+              <button class="add-button" type="submit"><span aria-hidden="true">+</span> Agregar</button>
+            </div>
+          </form>
+          <p id="gifts-empty" class="empty-message">Los regalos que agregues aparecerán aquí.</p>
+          <ul id="gift-list" class="entry-list" aria-label="Regalos agregados"></ul>
+        </section>
+      </div>
+
+      <div class="draw-bar">
+        <div>
+          <p id="balance-title" class="balance-title">Un regalo por persona</p>
+          <p id="balance-detail" class="balance-detail" aria-live="polite">Agrega a las personas y los regalos para empezar.</p>
+        </div>
+        <button id="draw" class="primary-button" type="button"><span aria-hidden="true">✦</span> Sortear</button>
+        <p id="draw-error" class="form-error" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <section id="results" class="results" aria-labelledby="results-heading" hidden>
+      <header class="results-heading">
+        <div>
+          <h2 id="results-heading" tabindex="-1">Abre los regalos</h2>
+          <p>Selecciona una caja para revelar su premio.</p>
+        </div>
+        <output id="opened-count" class="opened-count" aria-live="polite"></output>
+      </header>
+      <div id="boxes" class="boxes"></div>
+      <div class="result-actions">
+        <button id="restart" class="add-button" type="button">Empezar con las mismas personas</button>
+        <button id="redraw" class="primary-button" type="button"><span aria-hidden="true">✦</span> Volver a sortear</button>
+      </div>
+    </section>
+
+    <noscript><p class="form-error">Activa JavaScript en tu navegador para realizar el sorteo.</p></noscript>
+  </main>
+
+  <template id="person-row">
+    <li class="entry-row">
+      <span class="row-name"></span>
+      <button class="remove-button" type="button">×</button>
+    </li>
+  </template>
+
+  <template id="gift-row">
+    <li class="entry-row">
+      <span class="row-name"></span>
+      <input class="row-quantity" type="number" min="1" step="1" required>
+      <button class="remove-button" type="button">×</button>
+    </li>
+  </template>
+
+  <template id="gift-box">
+    <button class="gift-card" type="button" aria-expanded="false">
+      <span class="package" aria-hidden="true"><span class="package-lid"></span><span class="package-body"></span></span>
+      <span class="card-person"></span>
+      <span class="card-prize" aria-live="polite"></span>
+    </button>
+  </template>
+</body>
+</html>
